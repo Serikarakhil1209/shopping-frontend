@@ -2,6 +2,7 @@ import axios from "axios";
 import { toast } from "react-toastify";
 import "react-toastify/dist/ReactToastify.css";
 
+
 const API_URL = import.meta.env.VITE_API_URL;
 
 export const addProduct = (formData) => async (dispatch) => {
@@ -61,4 +62,13 @@ console.log("from action single Product",res.data)
     payload:error.response?.data?.message || error.message,
   })
 }
+}
+
+
+export const Products = (data)=>async(dispatch)=>{
+console.log(data)
+dispatch({
+  type:"Products",
+  payload:data
+})
 }

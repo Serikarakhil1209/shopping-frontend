@@ -5,7 +5,8 @@ const initialState = {
   error: null,      
   success: false, 
   Product:null ,
-  viewProduct:null
+  viewProduct:null,
+  ALLProducts:[]
 };
 
 export const productReducer = (state = initialState, action) => {
@@ -37,6 +38,11 @@ export const productReducer = (state = initialState, action) => {
       return {
         ...state,
         viewProduct: action.payload
+      }
+    case "Products":
+      return {
+        ...state,
+        ALLProducts:action.payload
       }
 
     default:

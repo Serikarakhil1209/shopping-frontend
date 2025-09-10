@@ -15,7 +15,7 @@ function Signup() {
   const strongPasswordRegex =
     /^(?=.*[a-z])(?=.*[A-Z])(?=.*\d)(?=.*[!@#$%^&*()_+{}\[\]:;<>,.?~\-]).{8,}$/;
 
-  // ✅ Validation
+ 
   const validate = () => {
     let tempErrors = {};
     if (!userdata.name.trim()) tempErrors.name = "Name is required";

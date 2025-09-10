@@ -11,7 +11,9 @@ const Login = lazy(()=>import("./Pages/Login"))
 const Logout = lazy(()=>import("./Pages/Logout"))
 const Admin_addProduct = lazy(()=>import("./Pages/Admin_addProduct"))
 const Product = lazy(()=>import("./Pages/Product"))
-
+const Clothing = lazy(()=>import("./Pages/Clothing"))
+const Footwear = lazy(()=>import("./Pages/Footwear"))
+const Accessories = lazy(()=>import("./Pages/Accessories"))
 
 function App() {
   return (
@@ -25,7 +27,10 @@ function App() {
           <Route path="/signup" element={<Signup/>} />
           <Route path="/logout" element={<Logout/>}/>     
           <Route path="/add-product" element={<Admin_addProduct/>} />
-          <Route path="/Product" element={<Product/>} />    
+          <Route path="/Product" element={<Product/>} />
+          <Route path="/clothing" element={<Clothing/>} />  
+          <Route path="/footwear" element={<Footwear/>} />  
+          <Route path="/accessories" element={<Accessories/>} />      
         </Routes>
       </Suspense>
       <ToastContainer/>

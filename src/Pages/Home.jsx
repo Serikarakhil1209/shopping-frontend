@@ -5,22 +5,27 @@ import Box from "@mui/material/Box";
 import { useSelector, useDispatch } from "react-redux";
 import { viewdetails } from "../redux/Prdoucts/action";
 import { useNavigate } from "react-router-dom";
+import { Products } from "../redux/Prdoucts/action";
 
 const API_URL = import.meta.env.VITE_API_URL;
 
 function Home() {
+
   const navigate = useNavigate()
   const dispatch = useDispatch();
   const [products, setProducts] = useState([]);
   const [loading, setLoading] = useState(true);
+  const {ALLProducts} = useSelector((state)=>state.adddProduct)
+  
 
-  const {} = useSelector((state) => state.auth);
+  
 
   useEffect(() => {
     async function fetchingData() {
       try {
         const res = await axios.get(`${API_URL}/Products`);
         setProducts(res.data);
+        dispatch(Products(res.data));
       } catch (error) {
         console.log(error);
       } finally {
@@ -28,7 +33,7 @@ function Home() {
       }
     }
     fetchingData();
-  }, []);
+  }, [dispatch]);
 
   const handleViewDetails = (item) => {
     dispatch(viewdetails(item));
