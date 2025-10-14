@@ -11,6 +11,7 @@ function Signup() {
   const data = useSelector((state) => state.auth);
   const [errors, setErrors] = useState({});
   const dispatch = useDispatch();
+  console.log("singup page ")
 
   const strongPasswordRegex =
     /^(?=.*[a-z])(?=.*[A-Z])(?=.*\d)(?=.*[!@#$%^&*()_+{}\[\]:;<>,.?~\-]).{8,}$/;
@@ -39,28 +40,28 @@ function Signup() {
 
   
   useEffect(() => {
-    
-    if (data.isloggedin && data.user) {
-      console.log(user)
-      toast.success("Signup successful! Redirecting...", {
-        position: "top-center",
-        autoClose: 2000,
-      });
+  if (data.user) {
+    toast.success("Signup successful! Redirecting...", {
+      position: "top-center",
+      autoClose: 2000,
+    });
 
-      localStorage.setItem("user" , JSON.stringify(data))
+    localStorage.setItem("user", JSON.stringify(data.user));
 
-      setTimeout(() => {
-        navigate("/");
-      }, 2200);
-    }
+    setTimeout(() => {
+      navigate("/");
+    }, 2200);
+  }
+}, [data, navigate])
 
-    if (error) {
-      toast.error(error, {
-        position: "top-center",
-        autoClose: 3000,
-      });
-    }
-  }, [isloggedin, user, error, navigate]);
+useEffect(() => {
+  if (data.error) {
+    toast.error(data.error, {
+      position: "top-center",
+      autoClose: 3000,
+    });
+  }
+}, [data]);
 
   return (
     <div className="flex justify-center items-center min-h-screen bg-black px-4 sm:px-6">

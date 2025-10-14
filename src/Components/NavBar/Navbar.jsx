@@ -13,7 +13,7 @@ function Navbar() {
   if(isloggedin && user){
        const userData = JSON.parse(localStorage.getItem("user"));
       setStoredUser(userData?.user || null); 
-      console.log("From Navbar (LocalStorage):", userData);
+      console.log("From Navbar (LocalStorage):", storedUser);
 }
     
   }, [user, isloggedin]);
@@ -68,8 +68,8 @@ function Navbar() {
           <Link to="/accessories" className="hover:text-gray-400 hover:underline">
             Accessories
           </Link>
-          <Link to="/about" className="hover:text-gray-400 hover:underline">
-            About
+          <Link to="/Orders" className="hover:text-gray-400 hover:underline">
+            Orders
           </Link>
         </div>
 
@@ -83,15 +83,15 @@ function Navbar() {
           <AuthButton /> 
 
        
-          {storedUser?.user?.role === "admin" ? (
-            <Link to="/add-product">
-              <PlusCircle size={26} className="hover:text-gray-400 transition" />
-            </Link>
-          ) : (
-            <Link to="/cart">
-              <ShoppingCart size={26} className="hover:text-gray-400 transition" />
-            </Link>
-          )}
+         {storedUser?.user.role === "admin" ? (
+  <Link to="/add-product">
+    <PlusCircle size={26} className="hover:text-gray-400 transition" />
+  </Link>
+) : (
+  <Link to="/cart">
+    <ShoppingCart size={26} className="hover:text-gray-400 transition" />
+  </Link>
+)}
 
           <User size={26} className="hover:text-gray-400 transition cursor-pointer" />
         </div>
@@ -117,8 +117,8 @@ function Navbar() {
           <Link to="/accessories" className="hover:text-gray-400 text-lg hover:underline">
             Accessories
           </Link>
-          <Link to="/about" className="hover:text-gray-400 text-lg hover:underline">
-            About
+          <Link to="/Orders" className="hover:text-gray-400 text-lg hover:underline">
+            Orders
           </Link>
           <AuthButton mobile /> {/* Mobile Auth Button */}
         </div>
